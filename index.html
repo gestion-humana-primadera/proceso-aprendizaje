@@ -7,27 +7,31 @@
 <title>Proceso de Aprendizaje · Primadera</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
   /* ============ CONFIGURACIÓN ============ */
-  /* Paleta: rojo Primadera (canto), carbón para texto, grafito de marca,
-     superficie melamina blanca sobre gris de planta, roble como acento. */
+  /* Paleta del manual de marca 1M, igual a la app Espacio del facilitador:
+     rojo solo para lo que se toca, gráfito para texto, gris neutro de fondo,
+     tarjeta blanca y campos en gris claro. */
   :root {
     --rojo: #9C1519;
     --rojo-hondo: #7A0F12;
-    --carbon: #2A2623;
-    --grafito: #605F5F;
-    --planta: #E9EAE6;
+    --carbon: #212121;
+    --grafito: #5F5F5F;
+    --planta: #E5E5E5;
     --melamina: #FFFFFF;
-    --linea: #D6D7D2;
-    --roble: #B98D5E;
+    --linea: #D9D9D9;
+    --roble: #212121;
+    --campo: #EFEFEF;
+    --campo-hover: #E4E4E4;
     --verde: #2F7A4C;
     --verde-suave: #E8F3EC;
     --ambar: #8A5A00;
     --ambar-suave: #FFF4DC;
     --error-suave: #FBEAEA;
-    --radio: 6px;
-    --fuente: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --radio: 14px;
+    --radio-tarjeta: 20px;
+    --fuente: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
 
   * { box-sizing: border-box; }
@@ -49,7 +53,6 @@
     margin: 0 auto;
     min-height: 100vh;
     background: var(--melamina);
-    border-left: 8px solid var(--rojo);
     display: flex;
     flex-direction: column;
   }
@@ -74,8 +77,8 @@
     transition: background 0.35s ease, transform 0.35s ease;
     transform-origin: left center;
   }
-  .capas li.hecha { background: var(--rojo); }
-  .capas li.actual { background: var(--roble); }
+  .capas li.hecha { background: var(--rojo); opacity: 0.45; }
+  .capas li.actual { background: var(--rojo); }
   .capas .texto { margin-top: 8px; font-size: 0.85rem; color: var(--grafito); }
 
   main { flex: 1; padding: 10px 22px 28px; }
@@ -89,9 +92,9 @@
   p.guia { color: var(--grafito); margin: 0 0 18px; }
 
   /* Ficha de la sesión */
-  .ficha { border: 1px solid var(--linea); border-radius: var(--radio); margin: 18px 0 22px; }
+  .ficha { background: #F5F5F5; border-radius: var(--radio); margin: 18px 0 22px; }
   .ficha .fila { display: flex; justify-content: space-between; gap: 16px; padding: 12px 14px; }
-  .ficha .fila + .fila { border-top: 1px solid var(--linea); }
+  .ficha .fila + .fila { border-top: 1px solid #E4E4E4; }
   .ficha dt { color: var(--grafito); font-size: 0.9rem; }
   .ficha dd { margin: 0; font-weight: 600; text-align: right; }
 
@@ -104,8 +107,8 @@
     padding: 12px 14px;
     font: inherit;
     color: var(--carbon);
-    background: var(--melamina);
-    border: 1.5px solid var(--linea);
+    background: var(--campo);
+    border: 2px solid transparent;
     border-radius: var(--radio);
     appearance: none;
   }
@@ -116,8 +119,8 @@
     background-repeat: no-repeat;
     padding-right: 40px;
   }
-  select:disabled { background-color: #F3F3F1; color: #9A9896; }
-  input:focus, select:focus { outline: none; border-color: var(--rojo); box-shadow: 0 0 0 3px rgba(156,21,25,0.15); }
+  select:disabled { background-color: #F5F5F5; color: #9A9A9A; }
+  input:focus, select:focus { outline: none; border-color: var(--carbon); background-color: var(--melamina); }
   .campo.malo input, .campo.malo select { border-color: var(--rojo); }
   .aviso-campo { display: none; color: var(--rojo); font-size: 0.85rem; margin-top: 4px; }
   .campo.malo .aviso-campo { display: block; }
@@ -127,15 +130,15 @@
   .cara {
     min-height: 60px;
     font-size: 1.9rem;
-    border: 1.5px solid var(--linea);
+    border: 2px solid transparent;
     border-radius: var(--radio);
-    background: var(--melamina);
+    background: var(--campo);
     cursor: pointer;
     filter: grayscale(1);
     opacity: 0.65;
     transition: transform 0.15s ease, opacity 0.15s ease;
   }
-  .cara[aria-pressed="true"] { filter: none; opacity: 1; border-color: var(--rojo); border-width: 2px; transform: scale(1.06); }
+  .cara[aria-pressed="true"] { filter: none; opacity: 1; border-color: var(--rojo); background: var(--melamina); transform: scale(1.06); }
   .extremos { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--grafito); margin-bottom: 22px; }
 
   /* Efectividad: escalera de 4 niveles */
@@ -144,22 +147,22 @@
     display: flex; align-items: center; gap: 12px;
     min-height: 54px; padding: 10px 14px;
     font: inherit; font-weight: 500; text-align: left; color: var(--carbon);
-    background: var(--melamina);
-    border: 1.5px solid var(--linea);
+    background: var(--campo);
+    border: 2px solid transparent;
     border-radius: var(--radio);
     cursor: pointer;
   }
   .nivel .barras { display: inline-flex; gap: 3px; align-items: flex-end; flex: none; }
-  .nivel .barras i { display: block; width: 5px; background: var(--linea); border-radius: 1px; }
+  .nivel .barras i { display: block; width: 5px; background: #CFCFCF; border-radius: 1px; }
   .nivel .barras i:nth-child(1) { height: 8px; }
   .nivel .barras i:nth-child(2) { height: 13px; }
   .nivel .barras i:nth-child(3) { height: 18px; }
   .nivel .barras i:nth-child(4) { height: 23px; }
   .nivel .barras i.on { background: var(--roble); }
-  .nivel[aria-pressed="true"] { border-color: var(--rojo); border-width: 2px; background: #FCF6F6; }
+  .nivel[aria-pressed="true"] { border-color: var(--rojo); background: var(--melamina); }
   .nivel[aria-pressed="true"] .barras i.on { background: var(--rojo); }
 
-  .confidencial { font-size: 0.85rem; color: var(--grafito); background: #F5F5F3; border-radius: var(--radio); padding: 10px 12px; margin: 22px 0 0; }
+  .confidencial { font-size: 0.85rem; color: var(--grafito); background: #F5F5F5; border-radius: var(--radio); padding: 10px 12px; margin: 22px 0 0; }
 
   /* Firma */
   .lienzo {
@@ -172,14 +175,14 @@
   }
   .lienzo canvas { width: 100%; height: 100%; display: block; border-radius: var(--radio); }
   .lienzo .linea-firma { position: absolute; left: 18px; right: 18px; bottom: 48px; border-bottom: 1px solid var(--linea); pointer-events: none; }
-  .lienzo .pista { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; font-size: 0.85rem; color: #9A9896; pointer-events: none; }
+  .lienzo .pista { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; font-size: 0.85rem; color: #9A9A9A; pointer-events: none; }
   .lienzo.firmado .pista { display: none; }
   .bajo-lienzo { display: flex; justify-content: flex-end; margin-top: 6px; }
 
   .datos-texto { font-size: 0.85rem; color: var(--grafito); margin: 18px 0 12px; }
   .declara {
     display: flex; gap: 12px; align-items: flex-start;
-    padding: 14px; border: 1.5px solid var(--linea); border-radius: var(--radio); cursor: pointer;
+    padding: 14px; background: #F5F5F5; border: 2px solid transparent; border-radius: var(--radio); cursor: pointer;
   }
   .declara input { width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--rojo); flex: none; }
   .declara.malo { border-color: var(--rojo); }
@@ -194,7 +197,8 @@
   .btn-principal { background: var(--rojo); color: #fff; }
   .btn-principal:active { background: var(--rojo-hondo); }
   .btn-principal:disabled { opacity: 0.55; cursor: progress; }
-  .btn-secundario { background: transparent; color: var(--carbon); border: 1.5px solid var(--linea); }
+  .btn-secundario { background: var(--campo); color: var(--carbon); }
+  .btn-secundario:active { background: var(--campo-hover); }
   .btn-texto { background: none; border: none; color: var(--rojo); font: inherit; font-weight: 600; padding: 8px 4px; cursor: pointer; }
   .btn:focus-visible, .cara:focus-visible, .nivel:focus-visible, .btn-texto:focus-visible { outline: 3px solid var(--roble); outline-offset: 2px; }
 
@@ -207,7 +211,12 @@
   .sello.info { background: var(--ambar-suave); color: var(--ambar); }
   .sello.mal { background: var(--error-suave); color: var(--rojo); }
 
-  footer { padding: 14px 22px 22px; font-size: 0.78rem; color: #8B8986; }
+  footer { padding: 14px 22px 22px; font-size: 0.78rem; color: #7A7A7A; }
+
+  @media (min-width: 520px) {
+    body { padding: 24px 0; }
+    .hoja { min-height: calc(100vh - 48px); border-radius: var(--radio-tarjeta); box-shadow: 0 2px 10px rgba(0,0,0,0.06); overflow: hidden; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -338,11 +347,11 @@
       </div>
       <div class="bajo-lienzo"><button type="button" class="btn-texto" onclick="borrarFirma()">Borrar firma</button></div>
 
-      <p class="datos-texto">Primadera S.A.S. usará tu nombre, cédula, cargo, área y firma solo para registrar tu asistencia a esta formación, conforme a su política de tratamiento de datos personales. Puedes consultar o corregir tus datos con Gestión Humana.</p>
+      <p class="datos-texto">Primadera S.A.S., como responsable del tratamiento, usará tu nombre, cédula, cargo, área, sub-área, firma y tus respuestas de opinión para registrar tu asistencia a esta formación y evaluar la calidad de los programas de aprendizaje, conforme a su Política de Tratamiento de Datos Personales y la Ley 1581 de 2012. Para conocer, actualizar, rectificar o suprimir tus datos, escribe a protecciondatos@primadera.com.</p>
 
       <label class="declara" id="cajaDeclara">
         <input type="checkbox" id="declaracion">
-        <span>Declaro que asistí a esta formación y autorizo el tratamiento de mis datos para este registro.</span>
+        <span>Declaro que asistí a esta formación y autorizo a Primadera S.A.S. el tratamiento de mis datos para las finalidades descritas.</span>
       </label>
 
       <div class="error-general" id="errFirma"></div>
